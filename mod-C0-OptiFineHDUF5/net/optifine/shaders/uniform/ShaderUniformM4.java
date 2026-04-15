@@ -1,0 +1,47 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package net.optifine.shaders.uniform;
+
+import org.lwjgl.opengl.ARBShaderObjects;
+import java.nio.FloatBuffer;
+
+public class ShaderUniformM4 extends ShaderUniformBase
+{
+    private boolean transpose;
+    private FloatBuffer matrix;
+    
+    public ShaderUniformM4(final String name) {
+        super(name);
+    }
+    
+    public void setValue(final boolean transpose, final FloatBuffer matrix) {
+        this.transpose = transpose;
+        this.matrix = matrix;
+        final int location = this.getLocation();
+        if (location < 0) {
+            return;
+        }
+        ARBShaderObjects.glUniformMatrix4ARB(location, transpose, matrix);
+        this.checkGLError();
+    }
+    
+    public float getValue(final int row, final int col) {
+        if (this.matrix == null) {
+            return 0.0f;
+        }
+        final int index = this.transpose ? (col * 4 + row) : (row * 4 + col);
+        final float value = this.matrix.get(index);
+        return value;
+    }
+    
+    @Override
+    protected void onProgramSet(final int program) {
+    }
+    
+    @Override
+    protected void resetValue() {
+        this.matrix = null;
+    }
+}

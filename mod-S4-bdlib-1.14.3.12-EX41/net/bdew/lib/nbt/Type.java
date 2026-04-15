@@ -1,0 +1,71 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package net.bdew.lib.nbt;
+
+import scala.None$;
+import scala.Some;
+import scala.Option;
+import net.minecraft.nbt.NBTBase;
+import scala.reflect.ScalaSignature;
+
+@ScalaSignature(bytes = "\u0006\u0001\u0005-haB\u0001\u0003!\u0003\r\na\u0003\u0002\u0005)f\u0004XM\u0003\u0002\u0004\t\u0005\u0019aN\u0019;\u000b\u0005\u00151\u0011a\u00017jE*\u0011q\u0001C\u0001\u0005E\u0012,wOC\u0001\n\u0003\rqW\r^\u0002\u0001+\taqe\u0005\u0002\u0001\u001bA\u0011a\"E\u0007\u0002\u001f)\t\u0001#A\u0003tG\u0006d\u0017-\u0003\u0002\u0013\u001f\t1\u0011I\\=SK\u001aDq\u0001\u0006\u0001C\u0002\u001b\u0005Q#\u0001\u0002jIV\ta\u0003\u0005\u0002\u000f/%\u0011\u0001d\u0004\u0002\u0004\u0013:$\b\"\u0002\u000e\u0001\r\u0003Y\u0012!\u0002;p\u001d\n#FC\u0001\u000f$!\ti\u0012%D\u0001\u001f\u0015\t\u0019qD\u0003\u0002!\u0011\u0005IQ.\u001b8fGJ\fg\r^\u0005\u0003Ey\u0011qA\u0014\"U\u0005\u0006\u001cX\rC\u0003%3\u0001\u0007Q%A\u0001q!\t1s\u0005\u0004\u0001\u0005\u000b!\u0002!\u0019A\u0015\u0003\u0003I\u000b\"AK\u0017\u0011\u00059Y\u0013B\u0001\u0017\u0010\u0005\u001dqu\u000e\u001e5j]\u001e\u0004\"A\u0004\u0018\n\u0005=z!aA!os\")\u0011\u0007\u0001D\u0001e\u0005)Ao\u001c,bYR\u00111G\u000e\t\u0004\u001dQ*\u0013BA\u001b\u0010\u0005\u0019y\u0005\u000f^5p]\")q\u0007\ra\u00019\u0005\ta\u000fK\u0002\u0001s}\u0002\"AO\u001f\u000e\u0003mR!\u0001P\b\u0002\u0015\u0005tgn\u001c;bi&|g.\u0003\u0002?w\t\u0001\u0012.\u001c9mS\u000eLGOT8u\r>,h\u000eZ\u0011\u0002\u0001\u0006\tC+\u001f9fA\u0011Z(+ \u0011jg\u0002rw\u000e\u001e\u0011tkB\u0004xN\u001d;fI\u0002\u0012\u0017\u0010\t(C)\u001e)!I\u0001E\u0001\u0007\u0006!A+\u001f9f!\t!U)D\u0001\u0003\r\u0015\t!\u0001#\u0001G'\t)U\u0002C\u0003I\u000b\u0012\u0005\u0011*\u0001\u0004=S:LGO\u0010\u000b\u0002\u0007\")1*\u0012C\u0001\u0019\u0006)\u0011\r\u001d9msV\u0011Q\n\u0015\u000b\u0003\u001dF\u00032\u0001\u0012\u0001P!\t1\u0003\u000bB\u0003)\u0015\n\u0007\u0011\u0006C\u0004S\u0015\u0006\u0005\t9\u0001(\u0002\u0015\u00154\u0018\u000eZ3oG\u0016$\u0013GB\u0003U\u000b\u0006%QKA\u0004UsB,G)\u001a4\u0016\u0007YC\u0017lE\u0002T\u001b]\u00032\u0001\u0012\u0001Y!\t1\u0013\fB\u0003)'\n\u0007\u0011\u0006\u0003\u0005\u0015'\n\u0015\r\u0011\"\u0001\u0016\u0011!a6K!A!\u0002\u00131\u0012aA5eA!Aal\u0015BC\u0002\u0013\u0005q,A\u0002dYN,\u0012\u0001\u0019\t\u0004C\u0012<gB\u0001\bc\u0013\t\u0019w\"\u0001\u0004Qe\u0016$WMZ\u0005\u0003K\u001a\u0014Qa\u00117bgNT!aY\b\u0011\u0005\u0019BG!B5T\u0005\u0004Q'!\u0001+\u0012\u0005)b\u0002\u0002\u00037T\u0005\u0003\u0005\u000b\u0011\u00021\u0002\t\rd7\u000f\t\u0005\t]N\u0013)\u0019!C\u0001_\u0006Qa/\u00197vK\u000ec\u0017m]:\u0016\u0003A\u00042!\u00193Y\u0011!\u00118K!A!\u0002\u0013\u0001\u0018a\u0003<bYV,7\t\\1tg\u0002BQ\u0001S*\u0005\u0002Q$B!^<ysB!aoU4Y\u001b\u0005)\u0005\"\u0002\u000bt\u0001\u00041\u0002\"\u00020t\u0001\u0004\u0001\u0007\"\u00028t\u0001\u0004\u0001\b\"B\u0019T\t\u0003YHC\u0001?~!\rqA\u0007\u0017\u0005\u0006oi\u0004\r\u0001\b\u0005\u0007\u007fN3\t!!\u0001\u0002\u0017Q|g+\u00197ESJ,7\r\u001e\u000b\u00041\u0006\r\u0001\"B\u001c\u007f\u0001\u00049gABA\u0004\u000b\u0012\tIAA\u0007UsB,G)\u001a4TS6\u0004H.Z\u000b\u0005\u0003\u0017\t\tb\u0005\u0003\u0002\u0006\u00055\u0001C\u0002<T\u0003\u001f\ty\u0001E\u0002'\u0003#!a![A\u0003\u0005\u0004Q\u0007B\u0003\u000b\u0002\u0006\t\u0005\t\u0015!\u0003\u00175\"Ya,!\u0002\u0003\u0002\u0003\u0006I!a\u0006n!\u0011\tG-a\u0004\t\u000f!\u000b)\u0001\"\u0001\u0002\u001cQ1\u0011QDA\u0010\u0003C\u0001RA^A\u0003\u0003\u001fAa\u0001FA\r\u0001\u00041\u0002b\u00020\u0002\u001a\u0001\u0007\u0011q\u0003\u0005\b\u007f\u0006\u0015A\u0011IA\u0013)\u0011\ty!a\n\t\u000f]\n\u0019\u00031\u0001\u0002\u0010!9!$!\u0002\u0005B\u0005-B\u0003BA\b\u0003[Aq\u0001JA\u0015\u0001\u0004\ty\u0001C\u0005\u00022\u0015\u0013\r\u0011b\u0001\u00024\u0005)AKQ=uKV\u0011\u0011Q\u0007\t\u0005\t\u0002\t9\u0004E\u0002\u000f\u0003sI1!a\u000f\u0010\u0005\u0011\u0011\u0015\u0010^3\t\u0011\u0005}R\t)A\u0005\u0003k\ta\u0001\u0016\"zi\u0016\u0004\u0003\"CA\"\u000b\n\u0007I1AA#\u0003\u0019!6\u000b[8siV\u0011\u0011q\t\t\u0005\t\u0002\tI\u0005E\u0002\u000f\u0003\u0017J1!!\u0014\u0010\u0005\u0015\u0019\u0006n\u001c:u\u0011!\t\t&\u0012Q\u0001\n\u0005\u001d\u0013a\u0002+TQ>\u0014H\u000f\t\u0005\n\u0003+*%\u0019!C\u0002\u0003/\nA\u0001V%oiV\u0011\u0011\u0011\f\t\u0004\t\u00021\u0002\u0002CA/\u000b\u0002\u0006I!!\u0017\u0002\u000bQKe\u000e\u001e\u0011\t\u0013\u0005\u0005TI1A\u0005\u0004\u0005\r\u0014!\u0002+M_:<WCAA3!\u0011!\u0005!a\u001a\u0011\u00079\tI'C\u0002\u0002l=\u0011A\u0001T8oO\"A\u0011qN#!\u0002\u0013\t)'\u0001\u0004U\u0019>tw\r\t\u0005\n\u0003g*%\u0019!C\u0002\u0003k\na\u0001\u0016$m_\u0006$XCAA<!\u0011!\u0005!!\u001f\u0011\u00079\tY(C\u0002\u0002~=\u0011QA\u00127pCRD\u0001\"!!FA\u0003%\u0011qO\u0001\b)\u001acw.\u0019;!\u0011%\t))\u0012b\u0001\n\u0007\t9)A\u0004U\t>,(\r\\3\u0016\u0005\u0005%\u0005\u0003\u0002#\u0001\u0003\u0017\u00032ADAG\u0013\r\tyi\u0004\u0002\u0007\t>,(\r\\3\t\u0011\u0005MU\t)A\u0005\u0003\u0013\u000b\u0001\u0002\u0016#pk\ndW\r\t\u0005\n\u0003/+%\u0019!C\u0002\u00033\u000b!\u0002\u0016\"zi\u0016\f%O]1z+\t\tY\n\u0005\u0003E\u0001\u0005u\u0005#\u0002\b\u0002 \u0006]\u0012bAAQ\u001f\t)\u0011I\u001d:bs\"A\u0011QU#!\u0002\u0013\tY*A\u0006U\u0005f$X-\u0011:sCf\u0004\u0003\"CAU\u000b\n\u0007I1AAV\u0003\u001d!6\u000b\u001e:j]\u001e,\"!!,\u0011\t\u0011\u0003\u0011q\u0016\t\u0004C\u0006E\u0016bAAZM\n11\u000b\u001e:j]\u001eD\u0001\"a.FA\u0003%\u0011QV\u0001\t)N#(/\u001b8hA!I\u00111X#C\u0002\u0013\r\u0011QX\u0001\u0006)2K7\u000f^\u000b\u0003\u0003\u007f\u0003B\u0001\u0012\u0001\u0002BB\u0019Q$a1\n\u0007\u0005\u0015gD\u0001\u0006O\u0005R#\u0016m\u001a'jgRD\u0001\"!3FA\u0003%\u0011qX\u0001\u0007)2K7\u000f\u001e\u0011\t\u0013\u00055WI1A\u0005\u0004\u0005=\u0017!\u0003+D_6\u0004x.\u001e8e+\t\t\t\u000e\u0005\u0003E\u0001\u0005M\u0007cA\u000f\u0002V&\u0019\u0011q\u001b\u0010\u0003\u001d9\u0013E\u000bV1h\u0007>l\u0007o\\;oI\"A\u00111\\#!\u0002\u0013\t\t.\u0001\u0006U\u0007>l\u0007o\\;oI\u0002B\u0011\"a8F\u0005\u0004%\u0019!!9\u0002\u0013QKe\u000e^!se\u0006LXCAAr!\u0011!\u0005!!:\u0011\t9\tyJ\u0006\u0005\t\u0003S,\u0005\u0015!\u0003\u0002d\u0006QA+\u00138u\u0003J\u0014\u0018-\u001f\u0011")
+public interface Type<R>
+{
+    int id();
+    
+    NBTBase toNBT(final R p0);
+    
+    Option<R> toVal(final NBTBase p0);
+    
+    public abstract static class TypeDef<T extends NBTBase, R> implements Type<R>
+    {
+        private final int id;
+        private final Class<T> cls;
+        private final Class<R> valueClass;
+        
+        @Override
+        public int id() {
+            return this.id;
+        }
+        
+        public Class<T> cls() {
+            return this.cls;
+        }
+        
+        public Class<R> valueClass() {
+            return this.valueClass;
+        }
+        
+        @Override
+        public Option<R> toVal(final NBTBase v) {
+            return (Option<R>)(this.cls().isInstance(v) ? new Some(this.toValDirect(this.cls().cast(v))) : None$.MODULE$);
+        }
+        
+        public abstract R toValDirect(final T p0);
+        
+        public TypeDef(final int id, final Class<T> cls, final Class<R> valueClass) {
+            this.id = id;
+            this.cls = cls;
+            this.valueClass = valueClass;
+        }
+    }
+    
+    public static class TypeDefSimple<T extends NBTBase> extends TypeDef<T, T>
+    {
+        @Override
+        public T toValDirect(final T v) {
+            return v;
+        }
+        
+        @Override
+        public T toNBT(final T p) {
+            return p;
+        }
+        
+        public TypeDefSimple(final int id, final Class<T> cls) {
+            super(id, cls, cls);
+        }
+    }
+}

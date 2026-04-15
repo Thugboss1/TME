@@ -1,0 +1,25 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package kotlinx.coroutines.channels;
+
+import org.jetbrains.annotations.NotNull;
+import kotlinx.coroutines.ExperimentalCoroutinesApi;
+import kotlin.Metadata;
+
+@Metadata(mv = { 1, 1, 15 }, bv = { 1, 0, 3 }, k = 2, d1 = { "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u001a\u001c\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0007¨\u0006\u0005" }, d2 = { "BroadcastChannel", "Lkotlinx/coroutines/channels/BroadcastChannel;", "E", "capacity", "", "kotlinx-coroutines-core" })
+public final class BroadcastChannelKt
+{
+    @ExperimentalCoroutinesApi
+    @NotNull
+    public static final <E> BroadcastChannel<E> BroadcastChannel(final int capacity) {
+        return switch (capacity) {
+            case 0 -> throw new IllegalArgumentException("Unsupported 0 capacity for BroadcastChannel");
+            case Integer.MAX_VALUE -> throw new IllegalArgumentException("Unsupported UNLIMITED capacity for BroadcastChannel");
+            case -1 -> new ConflatedBroadcastChannel<E>();
+            case -2 -> new ArrayBroadcastChannel<E>(Channel.Factory.getCHANNEL_DEFAULT_CAPACITY$kotlinx_coroutines_core());
+            default -> new ArrayBroadcastChannel<E>(capacity);
+        };
+    }
+}

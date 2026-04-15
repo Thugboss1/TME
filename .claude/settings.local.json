@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep \"\\\\.java$\")",
+      "Bash(xargs cat:*)",
+      "Bash(xargs sed:*)",
+      "Bash(xargs ls:*)",
+      "Bash(ls -la /home/arch/Desktop/decomp/output/mod-S4-forestry582-387/forestry/core/network/packets/*.java)",
+      "Bash(grep:*)",
+      "Bash(ls -1d /home/arch/Desktop/decomp/output/mod-S*)",
+      "Bash(find:*)"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package net.ilexiconn.llibrary.client.model.techne;
+
+public class TechneCube
+{
+    private String name;
+    private float offsetX;
+    private float offsetY;
+    private float offsetZ;
+    private int dimensionX;
+    private int dimensionY;
+    private int dimensionZ;
+    private boolean textureMirrored;
+    private int textureX;
+    private int textureY;
+    private float rotationX;
+    private float rotationY;
+    private float rotationZ;
+    private float positionX;
+    private float positionY;
+    private float positionZ;
+    
+    private TechneCube() {
+    }
+    
+    public static TechneCube create(final String name) {
+        final TechneCube cube = new TechneCube();
+        cube.setName(name);
+        return cube;
+    }
+    
+    public String getName() {
+        return this.name;
+    }
+    
+    public void setName(final String name) {
+        this.name = name;
+    }
+    
+    public float getOffsetX() {
+        return this.offsetX;
+    }
+    
+    public float getOffsetY() {
+        return this.offsetY;
+    }
+    
+    public float getOffsetZ() {
+        return this.offsetZ;
+    }
+    
+    public int getDimensionX() {
+        return this.dimensionX;
+    }
+    
+    public int getDimensionY() {
+        return this.dimensionY;
+    }
+    
+    public int getDimensionZ() {
+        return this.dimensionZ;
+    }
+    
+    public boolean isTextureMirrored() {
+        return this.textureMirrored;
+    }
+    
+    public void setTextureMirrored(final boolean textureMirrored) {
+        this.textureMirrored = textureMirrored;
+    }
+    
+    public int getTextureX() {
+        return this.textureX;
+    }
+    
+    public int getTextureY() {
+        return this.textureY;
+    }
+    
+    public float getRotationX() {
+        return this.rotationX;
+    }
+    
+    public float getRotationY() {
+        return this.rotationY;
+    }
+    
+    public float getRotationZ() {
+        return this.rotationZ;
+    }
+    
+    public float getPositionX() {
+        return this.positionX;
+    }
+    
+    public float getPositionY() {
+        return this.positionY;
+    }
+    
+    public float getPositionZ() {
+        return this.positionZ;
+    }
+    
+    public void setTexture(final int x, final int y) {
+        this.textureX = x;
+        this.textureY = y;
+    }
+    
+    public void setPosition(final float x, final float y, final float z) {
+        this.positionX = x;
+        this.positionY = y;
+        this.positionZ = z;
+    }
+    
+    public void setOffset(final float x, final float y, final float z) {
+        this.offsetX = x;
+        this.offsetY = y;
+        this.offsetZ = z;
+    }
+    
+    public void setDimensions(final int x, final int y, final int z) {
+        this.dimensionX = x;
+        this.dimensionY = y;
+        this.dimensionZ = z;
+    }
+    
+    public void setRotation(final float x, final float y, final float z) {
+        this.rotationX = x;
+        this.rotationY = y;
+        this.rotationZ = z;
+    }
+}

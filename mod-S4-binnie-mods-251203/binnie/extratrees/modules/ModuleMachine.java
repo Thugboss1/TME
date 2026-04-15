@@ -1,0 +1,68 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package binnie.extratrees.modules;
+
+import forestry.api.core.ForestryAPI;
+import binnie.core.Mods;
+import net.minecraft.init.Items;
+import binnie.extratrees.items.ExtraTreeItems;
+import net.minecraft.init.Blocks;
+import binnie.core.util.RecipeUtil;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ResourceLocation;
+import binnie.extratrees.machines.nursery.TileEntityNursery;
+import binnie.core.BinnieCore;
+import forestry.api.core.Tabs;
+import binnie.core.machines.IMachineType;
+import binnie.core.AbstractMod;
+import binnie.core.machines.MachineGroup;
+import binnie.extratrees.machines.ExtraTreeMachine;
+import binnie.extratrees.ExtraTrees;
+import binnie.extratrees.machines.distillery.recipes.DistilleryRecipeManager;
+import binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
+import binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
+import binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
+import binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
+import net.minecraft.block.Block;
+import forestry.api.modules.ForestryModule;
+import binnie.core.modules.BlankModule;
+
+@ForestryModule(moduleID = "extratrees.machines", containerID = "extratrees", name = "Machines", unlocalizedDescription = "extratrees.module.machines")
+public class ModuleMachine extends BlankModule
+{
+    public static Block blockMachine;
+    
+    public ModuleMachine() {
+        super("extratrees", "extratrees.core");
+    }
+    
+    public void setupAPI() {
+        ExtraTreesRecipeManager.breweryManager = new BreweryRecipeManager();
+        ExtraTreesRecipeManager.lumbermillManager = new LumbermillRecipeManager();
+        ExtraTreesRecipeManager.fruitPressManager = new FruitPressRecipeManager();
+        ExtraTreesRecipeManager.distilleryManager = new DistilleryRecipeManager();
+    }
+    
+    public void registerItemsAndBlocks() {
+        final MachineGroup machineGroup = new MachineGroup(ExtraTrees.instance, "machine", "machine", ExtraTreeMachine.values());
+        machineGroup.setCreativeTab(Tabs.tabArboriculture);
+        ModuleMachine.blockMachine = machineGroup.getBlock();
+        final Object rendererMachine = null;
+        BinnieCore.getBinnieProxy().registerTileEntity(TileEntityNursery.class, new ResourceLocation("extratrees:tile.nursery"));
+    }
+    
+    public void doInit() {
+        final RecipeUtil recipeUtil = new RecipeUtil("extratrees");
+        recipeUtil.addRecipe("lumbermill", ExtraTreeMachine.Lumbermill.get(1), "gAg", "GsG", "gPg", 'G', Blocks.field_150359_w, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'A', Items.field_151036_c, 's', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
+        recipeUtil.addRecipe("press", ExtraTreeMachine.Press.get(1), "iGi", "tSt", "tPt", 'i', "ingotIron", 'G', Blocks.field_150359_w, 't', "ingotTin", 'S', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
+        recipeUtil.addRecipe("brewery", ExtraTreeMachine.BREWERY.get(1), "bGb", "iSi", "bPb", 'i', "ingotIron", 'G', Blocks.field_150359_w, 'b', "gearBronze", 'S', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
+        recipeUtil.addRecipe("distillery", ExtraTreeMachine.Distillery.get(1), "rGr", "iSi", "rPr", 'i', "ingotIron", 'G', Blocks.field_150359_w, 'r', "dustRedstone", 'S', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
+        if (ForestryAPI.moduleManager.isModuleEnabled("extratrees", "extratrees.carpentry")) {
+            recipeUtil.addRecipe("woodworker", ExtraTreeMachine.Woodworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.field_150359_w, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.field_150344_f, 's', Mods.Forestry.stack("impregnated_casing"));
+            recipeUtil.addRecipe("panelworker", ExtraTreeMachine.Panelworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.field_150359_w, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.field_150376_bx, 's', Mods.Forestry.stack("impregnated_casing"));
+            recipeUtil.addRecipe("glassworker", ExtraTreeMachine.Glassworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.field_150359_w, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.field_150359_w, 's', Mods.Forestry.stack("impregnated_casing"));
+        }
+    }
+}

@@ -1,0 +1,136 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package binnie.extratrees.proxy;
+
+import java.util.Map;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.ResourceLocation;
+import java.util.Iterator;
+import forestry.arboriculture.ModuleArboriculture;
+import binnie.extratrees.blocks.wood.BlockETSlab;
+import binnie.extratrees.models.ModelDefaultETLeavesFruit;
+import binnie.extratrees.blocks.BlockETDefaultLeavesFruit;
+import binnie.extratrees.models.ModelDefaultETLeaves;
+import binnie.extratrees.blocks.BlockETDefaultLeaves;
+import net.minecraft.client.renderer.block.model.IBakedModel;
+import binnie.extratrees.models.ModelETDecorativeLeaves;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import binnie.extratrees.blocks.BlockETDecorativeLeaves;
+import binnie.extratrees.modules.ModuleWood;
+import net.minecraft.item.Item;
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.block.statemap.StateMapperBase;
+import net.minecraft.client.renderer.block.statemap.IStateMapper;
+import net.minecraftforge.client.model.ModelLoader;
+import forestry.core.models.BlockModelEntry;
+import binnie.core.models.ModelManager;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+@SideOnly(Side.CLIENT)
+public class ProxyClient extends Proxy implements IExtraTreeProxy
+{
+    public static final ModelManager modelManager;
+    
+    public static ModelManager getModelManager() {
+        return ProxyClient.modelManager;
+    }
+    
+    @Override
+    public void init() {
+    }
+    
+    private static void registerBlockModel(final BlockModelEntry index) {
+        ModelManager.registerCustomBlockModel(index);
+        if (index.addStateMapper) {
+            final StateMapperBase ignoreState = new BlockModeStateMapper(index);
+            ModelLoader.setCustomStateMapper(index.block, (IStateMapper)ignoreState);
+        }
+    }
+    
+    @Override
+    public void setCustomStateMapper(final String name, final Block block) {
+        ModelLoader.setCustomStateMapper(block, (IStateMapper)new CustomMapper(name));
+    }
+    
+    @Override
+    public Item registerItem(final Item item) {
+        getModelManager().registerItemClient(item);
+        return super.registerItem(item);
+    }
+    
+    @Override
+    public Block registerBlock(final Block block) {
+        getModelManager().registerBlockClient(block);
+        return super.registerBlock(block);
+    }
+    
+    @Override
+    public void registerModels() {
+        for (final BlockETDecorativeLeaves leaves : ModuleWood.leavesDecorative) {
+            final String resourceName = leaves.getRegistryName().toString();
+            final ModelResourceLocation blockModelLocation = new ModelResourceLocation(resourceName);
+            final ModelResourceLocation itemModeLocation = new ModelResourceLocation(resourceName, "inventory");
+            final BlockModelEntry blockModelIndex = new BlockModelEntry(blockModelLocation, itemModeLocation, (IBakedModel)new ModelETDecorativeLeaves(), (Block)leaves);
+            registerBlockModel(blockModelIndex);
+        }
+        for (final BlockETDefaultLeaves leaves2 : ModuleWood.leavesDefault) {
+            final String resourceName = leaves2.getRegistryName().toString();
+            final ModelResourceLocation blockModelLocation = new ModelResourceLocation(resourceName);
+            final ModelResourceLocation itemModeLocation = new ModelResourceLocation(resourceName, "inventory");
+            final BlockModelEntry blockModelIndex = new BlockModelEntry(blockModelLocation, itemModeLocation, (IBakedModel)new ModelDefaultETLeaves(), (Block)leaves2);
+            registerBlockModel(blockModelIndex);
+        }
+        for (final BlockETDefaultLeavesFruit leaves3 : ModuleWood.leavesDefaultFruit) {
+            final String resourceName = leaves3.getRegistryName().toString();
+            final ModelResourceLocation blockModelLocation = new ModelResourceLocation(resourceName);
+            final ModelResourceLocation itemModeLocation = new ModelResourceLocation(resourceName, "inventory");
+            final BlockModelEntry blockModelIndex = new BlockModelEntry(blockModelLocation, itemModeLocation, (IBakedModel)new ModelDefaultETLeavesFruit(), (Block)leaves3);
+            registerBlockModel(blockModelIndex);
+        }
+        for (final BlockETSlab slab : ModuleWood.slabsDouble) {
+            ModuleArboriculture.proxy.registerWoodModel((Block)slab, true);
+        }
+        for (final BlockETSlab slab : ModuleWood.slabsDoubleFireproof) {
+            ModuleArboriculture.proxy.registerWoodModel((Block)slab, true);
+        }
+        ProxyClient.modelManager.registerModels();
+    }
+    
+    @Override
+    public void registerItemAndBlockColors() {
+        getModelManager().registerItemAndBlockColors();
+    }
+    
+    static {
+        modelManager = new ModelManager("extratrees");
+    }
+    
+    static class CustomMapper extends StateMapperBase
+    {
+        private final ResourceLocation rl;
+        
+        public CustomMapper(final String name) {
+            this.rl = new ResourceLocation("extratrees", name);
+        }
+        
+        protected ModelResourceLocation func_178132_a(final IBlockState state) {
+            return new ModelResourceLocation(this.rl, this.func_178131_a((Map)state.func_177228_b()));
+        }
+    }
+    
+    private static class BlockModeStateMapper extends StateMapperBase
+    {
+        private final BlockModelEntry index;
+        
+        public BlockModeStateMapper(final BlockModelEntry index) {
+            this.index = index;
+        }
+        
+        protected ModelResourceLocation func_178132_a(final IBlockState iBlockState) {
+            return this.index.blockModelLocation;
+        }
+    }
+}

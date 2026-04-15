@@ -1,0 +1,133 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package forestry.api.gui.events;
+
+import forestry.api.gui.IWindowElement;
+import forestry.api.gui.IGuiElement;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+@SideOnly(Side.CLIENT)
+public class GuiEvent extends GuiElementEvent
+{
+    private GuiEvent(final IGuiElement origin) {
+        super(origin);
+    }
+    
+    public static class KeyEvent extends GuiEvent
+    {
+        private final char character;
+        private final int key;
+        
+        public KeyEvent(final IGuiElement origin, final char character, final int key) {
+            super(origin, null);
+            this.character = character;
+            this.key = key;
+        }
+        
+        public char getCharacter() {
+            return this.character;
+        }
+        
+        public int getKey() {
+            return this.key;
+        }
+    }
+    
+    public static class ButtonEvent extends GuiEvent
+    {
+        private final int x;
+        private final int y;
+        private final int relativeX;
+        private final int relativeY;
+        private final int button;
+        
+        public ButtonEvent(final IGuiElement origin, final int x, final int y, final int button) {
+            super(origin, null);
+            this.x = x;
+            this.y = y;
+            this.button = button;
+            final IWindowElement windowElement = origin.getWindow();
+            this.relativeX = windowElement.getRelativeMouseX(origin);
+            this.relativeY = windowElement.getRelativeMouseY(origin);
+        }
+        
+        public int getRelativeX() {
+            return this.relativeX;
+        }
+        
+        public int getRelativeY() {
+            return this.relativeY;
+        }
+        
+        public int getX() {
+            return this.x;
+        }
+        
+        public int getY() {
+            return this.y;
+        }
+        
+        public int getButton() {
+            return this.button;
+        }
+    }
+    
+    public static class DownEvent extends ButtonEvent
+    {
+        public DownEvent(final IGuiElement origin, final int x, final int y, final int button) {
+            super(origin, x, y, button);
+        }
+    }
+    
+    public static class UpEvent extends ButtonEvent
+    {
+        public UpEvent(final IGuiElement origin, final int x, final int y, final int button) {
+            super(origin, x, y, button);
+        }
+    }
+    
+    public static class MoveEvent extends GuiEvent
+    {
+        private final float dx;
+        private final float dy;
+        
+        public MoveEvent(final IGuiElement origin, final float dx, final float dy) {
+            super(origin, null);
+            this.dx = dx;
+            this.dy = dy;
+        }
+        
+        public float getDx() {
+            return this.dx;
+        }
+        
+        public float getDy() {
+            return this.dy;
+        }
+    }
+    
+    public static class DragEvent extends MoveEvent
+    {
+        public DragEvent(final IGuiElement draggedWidget, final float dx, final float dy) {
+            super(draggedWidget, dx, dy);
+        }
+    }
+    
+    public static class WheelEvent extends GuiEvent
+    {
+        private int dWheel;
+        
+        public WheelEvent(final IGuiElement origin, final int dWheel) {
+            super(origin, null);
+            this.dWheel = 0;
+            this.dWheel = dWheel / 28;
+        }
+        
+        public int getDWheel() {
+            return this.dWheel;
+        }
+    }
+}

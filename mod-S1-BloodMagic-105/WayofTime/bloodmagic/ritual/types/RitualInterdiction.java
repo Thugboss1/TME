@@ -1,0 +1,82 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package WayofTime.bloodmagic.ritual.types;
+
+import WayofTime.bloodmagic.ritual.EnumRuneType;
+import WayofTime.bloodmagic.ritual.RitualComponent;
+import java.util.function.Consumer;
+import java.util.Iterator;
+import net.minecraft.world.World;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.EntityLivingBase;
+import WayofTime.bloodmagic.ritual.IMasterRitualStone;
+import WayofTime.bloodmagic.ritual.AreaDescriptor;
+import net.minecraft.util.math.BlockPos;
+import WayofTime.bloodmagic.ritual.RitualRegister;
+import WayofTime.bloodmagic.ritual.Ritual;
+
+@RitualRegister("interdiction")
+public class RitualInterdiction extends Ritual
+{
+    public static final String INTERDICTION_RANGE = "interdictionRange";
+    
+    public RitualInterdiction() {
+        super("ritualInterdiction", 0, 1000, "ritual.bloodmagic.interdictionRitual");
+        this.addBlockRange("interdictionRange", new AreaDescriptor.Rectangle(new BlockPos(-2, 0, -2), 5));
+        this.setMaximumVolumeAndDistanceOfRange("interdictionRange", 0, 10, 10);
+    }
+    
+    @Override
+    public void performRitual(final IMasterRitualStone masterRitualStone) {
+        final World world = masterRitualStone.getWorldObj();
+        final int currentEssence = masterRitualStone.getOwnerNetwork().getCurrentEssence();
+        if (currentEssence < this.getRefreshCost()) {
+            masterRitualStone.getOwnerNetwork().causeNausea();
+            return;
+        }
+        final AreaDescriptor interdictionRange = masterRitualStone.getBlockRange("interdictionRange");
+        for (final EntityLivingBase entity : world.func_72872_a((Class)EntityLivingBase.class, interdictionRange.getAABB(masterRitualStone.getBlockPos()))) {
+            if (entity instanceof EntityPlayer) {
+                if (((EntityPlayer)entity).field_71075_bZ.field_75098_d) {
+                    continue;
+                }
+                if (((EntityPlayer)entity).func_146103_bH().getId().equals(masterRitualStone.getOwner())) {
+                    continue;
+                }
+            }
+            final double xDif = entity.field_70165_t - (masterRitualStone.getBlockPos().func_177958_n() + 0.5);
+            final double yDif = entity.field_70163_u - masterRitualStone.getBlockPos().func_177956_o() + 1.0;
+            final double zDif = entity.field_70161_v - (masterRitualStone.getBlockPos().func_177952_p() + 0.5);
+            entity.field_70159_w = 0.1 * xDif;
+            entity.field_70181_x = 0.1 * yDif;
+            entity.field_70179_y = 0.1 * zDif;
+            entity.field_70143_R = 0.0f;
+            if (entity instanceof EntityPlayer) {
+                entity.field_70133_I = true;
+            }
+        }
+    }
+    
+    @Override
+    public int getRefreshTime() {
+        return 1;
+    }
+    
+    @Override
+    public int getRefreshCost() {
+        return 1;
+    }
+    
+    @Override
+    public void gatherComponents(final Consumer<RitualComponent> components) {
+        this.addCornerRunes(components, 1, 0, EnumRuneType.AIR);
+        this.addParallelRunes(components, 1, 0, EnumRuneType.AIR);
+    }
+    
+    @Override
+    public Ritual getNewCopy() {
+        return new RitualInterdiction();
+    }
+}

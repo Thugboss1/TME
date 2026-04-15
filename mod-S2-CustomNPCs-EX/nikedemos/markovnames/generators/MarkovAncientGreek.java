@@ -1,0 +1,42 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package nikedemos.markovnames.generators;
+
+import java.util.Random;
+import nikedemos.markovnames.MarkovDictionary;
+
+public class MarkovAncientGreek extends MarkovGenerator
+{
+    public MarkovDictionary markov2;
+    
+    public MarkovAncientGreek(final int seqlen, final Random rng) {
+        this.rng = rng;
+        this.markov = new MarkovDictionary("ancient_greek_male.txt", seqlen, rng);
+        this.markov2 = new MarkovDictionary("ancient_greek_female.txt", seqlen, rng);
+    }
+    
+    public MarkovAncientGreek(final int seqlen) {
+        this(seqlen, new Random());
+    }
+    
+    public MarkovAncientGreek() {
+        this(3, new Random());
+    }
+    
+    @Override
+    public String fetch(int gender) {
+        if (gender == 0) {
+            gender = (this.rng.nextBoolean() ? 1 : 2);
+        }
+        String seq1;
+        if (gender == 2) {
+            seq1 = this.markov2.generateWord();
+        }
+        else {
+            seq1 = this.markov.generateWord();
+        }
+        return seq1;
+    }
+}

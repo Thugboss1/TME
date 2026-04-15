@@ -1,0 +1,103 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package com.bloodnbonesgaming.bnbgamingcore.core.util;
+
+import java.util.IdentityHashMap;
+import com.google.common.collect.Lists;
+import java.util.Collection;
+import com.bloodnbonesgaming.bnbgamingcore.core.BNBGamingCorePlugin;
+import com.bloodnbonesgaming.bnbgamingcore.core.module.ModulePerformAdditions;
+import java.util.ArrayList;
+import java.util.Iterator;
+import com.bloodnbonesgaming.bnbgamingcore.core.module.IClassTransformerModule;
+import java.util.Map;
+import java.util.List;
+import net.minecraft.launchwrapper.IClassTransformer;
+
+public abstract class BNBGamingClassTransformer implements IClassTransformer
+{
+    private static final List<BNBGamingClassTransformer> transformers;
+    private static final Map<BNBGamingClassTransformer, List<IClassTransformerModule>> transformerModules;
+    
+    public BNBGamingClassTransformer() {
+        BNBGamingClassTransformer.transformers.add(this);
+        final List<IClassTransformerModule> transformerModules = this.createModules();
+        if (transformerModules != null) {
+            final ASMAdditionRegistry.ASMAdditionRegistryWrapper regWrapper = ASMAdditionRegistry.getWrapper(this.getName());
+            for (final IClassTransformerModule module : transformerModules) {
+                registerTransformerModule(this, module);
+                module.registerAdditions(regWrapper);
+            }
+        }
+    }
+    
+    public abstract List<IClassTransformerModule> createModules();
+    
+    public abstract String getName();
+    
+    public abstract void setAdditionHelper(final ASMAdditionHelper p0);
+    
+    public static void registerTransformerModule(final BNBGamingClassTransformer owner, final IClassTransformerModule transformerModule) {
+        if (!BNBGamingClassTransformer.transformerModules.containsKey(owner)) {
+            BNBGamingClassTransformer.transformerModules.put(owner, new ArrayList<IClassTransformerModule>());
+        }
+        if (transformerModule instanceof ModulePerformAdditions) {
+            BNBGamingClassTransformer.transformerModules.get(owner).add(0, transformerModule);
+        }
+        else {
+            BNBGamingClassTransformer.transformerModules.get(owner).add(transformerModule);
+        }
+    }
+    
+    public static void disableTransformerModule(final String name) {
+        for (final List<IClassTransformerModule> list : BNBGamingClassTransformer.transformerModules.values()) {
+            final Iterator<IClassTransformerModule> it = list.iterator();
+            while (it.hasNext()) {
+                if (it.next().getModuleName().equals(name)) {
+                    it.remove();
+                }
+            }
+        }
+    }
+    
+    public static void disableAllTransformerModulesExcept(final List<String> names) {
+        for (final List<IClassTransformerModule> list : BNBGamingClassTransformer.transformerModules.values()) {
+            final Iterator<IClassTransformerModule> it = list.iterator();
+            while (it.hasNext()) {
+                final IClassTransformerModule module = it.next();
+                if (module.canBeDisabled() && !names.contains(module.getModuleName())) {
+                    BNBGamingCorePlugin.log.debug("Disabled ASM module " + module.getModuleName());
+                    it.remove();
+                }
+            }
+        }
+    }
+    
+    public static IClassTransformerModule[] getTransformerModules() {
+        final List<IClassTransformerModule> list = new ArrayList<IClassTransformerModule>();
+        for (final List<IClassTransformerModule> modules : BNBGamingClassTransformer.transformerModules.values()) {
+            list.addAll(modules);
+        }
+        return list.toArray(new IClassTransformerModule[list.size()]);
+    }
+    
+    public static BNBGamingClassTransformer lookupOwner(final IClassTransformerModule module) {
+        for (final BNBGamingClassTransformer transformer : BNBGamingClassTransformer.transformers) {
+            if (BNBGamingClassTransformer.transformerModules.get(transformer).contains(module)) {
+                return transformer;
+            }
+        }
+        return null;
+    }
+    
+    static List<BNBGamingClassTransformer> getTransformers() {
+        return BNBGamingClassTransformer.transformers;
+    }
+    
+    static {
+        transformers = Lists.newArrayList();
+        transformerModules = new IdentityHashMap<BNBGamingClassTransformer, List<IClassTransformerModule>>();
+    }
+}

@@ -1,0 +1,60 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package mcp.mobius.waila.gui.widgets;
+
+import org.lwjgl.util.Point;
+import mcp.mobius.waila.gui.interfaces.CType;
+import mcp.mobius.waila.cbcore.LangUtil;
+import mcp.mobius.waila.gui.interfaces.IWidget;
+
+public class LabelFixedFont extends WidgetBase
+{
+    protected String text;
+    protected int color;
+    
+    public LabelFixedFont(final IWidget parent, final String text) {
+        super(parent);
+        this.text = "";
+        this.setText(text);
+        this.color = 16777215;
+    }
+    
+    public LabelFixedFont(final IWidget parent, final String text, final int color) {
+        super(parent);
+        this.text = "";
+        this.setText(text);
+        this.color = color;
+    }
+    
+    @Override
+    public IWidget setGeometry(final WidgetGeometry geom) {
+        this.geom = geom;
+        this.updateGeometry();
+        return this;
+    }
+    
+    public void setText(final String text) {
+        this.text = LangUtil.translateG(text, new Object[0]);
+        this.updateGeometry();
+    }
+    
+    public void setColor(final int color) {
+        this.color = color;
+    }
+    
+    private void updateGeometry() {
+        if (this.geom == null) {
+            this.geom = new WidgetGeometry(0.0, 0.0, 50.0, 50.0, CType.ABSXY, CType.ABSXY);
+        }
+        this.geom = new WidgetGeometry(this.geom.x, this.geom.y, this.mc.field_71466_p.func_78256_a(this.text), 8.0, this.geom.posType, CType.ABSXY, this.geom.alignX, this.geom.alignY);
+    }
+    
+    @Override
+    public void draw(final Point pos) {
+        this.saveGLState();
+        this.mc.field_71466_p.func_78276_b(this.text, pos.getX(), pos.getY(), this.color);
+        this.loadGLState();
+    }
+}

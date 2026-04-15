@@ -1,0 +1,45 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package com.chocohead.advsolar.slots;
+
+import java.util.Iterator;
+import ic2.api.item.ElectricItem;
+import net.minecraft.item.ItemStack;
+import ic2.core.block.TileEntityInventory;
+import ic2.api.energy.tile.IChargingSlot;
+import ic2.core.block.invslot.InvSlot;
+
+public class InvSlotMultiCharge extends InvSlot implements IChargingSlot
+{
+    public final int tier;
+    
+    public InvSlotMultiCharge(final TileEntityInventory base, final int tier, final int slotNumbers, final InvSlot.Access access) {
+        super(base, "charge", access, slotNumbers, InvSlot.InvSide.TOP);
+        this.tier = tier;
+    }
+    
+    public boolean accepts(final ItemStack stack) {
+        return ElectricItem.manager.charge(stack, Double.POSITIVE_INFINITY, this.tier, false, true) > 0.0;
+    }
+    
+    public double charge(double amount) {
+        if (amount <= 0.0) {
+            throw new IllegalArgumentException("Amount must be > 0.");
+        }
+        double charged = 0.0;
+        for (final ItemStack stack : this) {
+            if (stack == null) {
+                continue;
+            }
+            final double energyIn = ElectricItem.manager.charge(stack, amount, this.tier, false, false);
+            amount -= energyIn;
+            charged += energyIn;
+            if (amount <= 0.0) {
+                break;
+            }
+        }
+        return charged;
+    }
+}

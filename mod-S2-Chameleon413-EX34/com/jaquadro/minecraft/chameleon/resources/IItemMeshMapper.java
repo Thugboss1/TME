@@ -1,0 +1,15 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package com.jaquadro.minecraft.chameleon.resources;
+
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.item.ItemStack;
+import org.apache.commons.lang3.tuple.Pair;
+import java.util.List;
+
+public interface IItemMeshMapper
+{
+    List<Pair<ItemStack, ModelResourceLocation>> getMeshMappings();
+}

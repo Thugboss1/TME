@@ -1,0 +1,27 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package xaero.common.patreon;
+
+import java.io.File;
+
+public class PatreonMod
+{
+    public String fileLayoutID;
+    public String latestVersionLayout;
+    public String changelogLink;
+    public String modName;
+    public File modJar;
+    public String currentVersion;
+    public String latestVersion;
+    public String md5;
+    public Runnable onVersionIgnore;
+    
+    public PatreonMod(final String fileLayoutID, final String latestVersionLayout, final String changelogLink, final String modName) {
+        this.fileLayoutID = fileLayoutID;
+        this.latestVersionLayout = latestVersionLayout;
+        this.changelogLink = changelogLink;
+        this.modName = modName;
+    }
+}

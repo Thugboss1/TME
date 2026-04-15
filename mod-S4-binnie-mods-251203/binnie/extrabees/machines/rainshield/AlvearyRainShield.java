@@ -1,0 +1,21 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package binnie.extrabees.machines.rainshield;
+
+import binnie.core.machines.Machine;
+import binnie.core.gui.minecraft.IMachineInformation;
+import binnie.extrabees.machines.ExtraBeeMachines;
+
+public class AlvearyRainShield extends ExtraBeeMachines.AlvearyPackage implements IMachineInformation
+{
+    public AlvearyRainShield() {
+        super("rainshield");
+    }
+    
+    @Override
+    public void createMachine(final Machine machine) {
+        new ComponentRainShield(machine);
+    }
+}

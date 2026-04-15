@@ -1,0 +1,94 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package cofh.cofhworld.util;
+
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.chunk.Chunk;
+import java.io.Serializable;
+
+public final class ChunkCoord implements Comparable<ChunkCoord>, Serializable
+{
+    private static final long serialVersionUID = -9154178151445196959L;
+    public int chunkX;
+    public int chunkZ;
+    
+    public ChunkCoord(final Chunk chunk) {
+        this.chunkX = chunk.field_76635_g;
+        this.chunkZ = chunk.field_76647_h;
+    }
+    
+    public ChunkCoord(final BlockPos pos) {
+        this(pos.func_177958_n() >> 4, pos.func_177952_p() >> 4);
+    }
+    
+    public ChunkCoord(final int x, final int z) {
+        this.chunkX = x;
+        this.chunkZ = z;
+    }
+    
+    public int getCenterX() {
+        return (this.chunkX << 4) + 8;
+    }
+    
+    public int getCenterZ() {
+        return (this.chunkZ << 4) + 8;
+    }
+    
+    public void step(final int dir) {
+        this.chunkX += Utils.SIDE_COORD_MOD[dir][0];
+        this.chunkZ += Utils.SIDE_COORD_MOD[dir][2];
+    }
+    
+    public void step(final int dir, final int dist) {
+        switch (dir) {
+            case 2: {
+                this.chunkZ -= dist;
+                break;
+            }
+            case 3: {
+                this.chunkZ += dist;
+                break;
+            }
+            case 4: {
+                this.chunkX -= dist;
+                break;
+            }
+            case 5: {
+                this.chunkX += dist;
+                break;
+            }
+        }
+    }
+    
+    public ChunkCoord copy() {
+        return new ChunkCoord(this.chunkX, this.chunkZ);
+    }
+    
+    @Override
+    public boolean equals(final Object obj) {
+        if (!(obj instanceof ChunkCoord)) {
+            return false;
+        }
+        final ChunkCoord other = (ChunkCoord)obj;
+        return this.chunkX == other.chunkX && this.chunkZ == other.chunkZ;
+    }
+    
+    @Override
+    public int hashCode() {
+        int hash = this.chunkX;
+        hash *= 31 + this.chunkZ;
+        return hash;
+    }
+    
+    @Override
+    public String toString() {
+        return "[" + this.chunkX + ", " + this.chunkZ + "]";
+    }
+    
+    @Override
+    public int compareTo(final ChunkCoord other) {
+        return (this.chunkX == other.chunkX) ? (this.chunkZ - other.chunkZ) : (this.chunkX - other.chunkX);
+    }
+}

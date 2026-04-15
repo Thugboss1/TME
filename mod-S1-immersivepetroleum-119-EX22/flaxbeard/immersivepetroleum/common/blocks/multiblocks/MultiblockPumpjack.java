@@ -1,0 +1,238 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package flaxbeard.immersivepetroleum.common.blocks.multiblocks;
+
+import blusunrize.immersiveengineering.common.blocks.BlockTypes_MetalsIE;
+import blusunrize.immersiveengineering.common.blocks.wooden.BlockTypes_WoodenDecoration;
+import blusunrize.immersiveengineering.common.blocks.metal.BlockTypes_MetalDecoration1;
+import blusunrize.immersiveengineering.common.blocks.BlockTypes_MetalsAll;
+import blusunrize.immersiveengineering.common.blocks.metal.BlockTypes_MetalDevice1;
+import blusunrize.immersiveengineering.common.util.Utils;
+import net.minecraft.block.Block;
+import flaxbeard.immersivepetroleum.common.blocks.metal.BlockTypes_IPMetalMultiblock;
+import flaxbeard.immersivepetroleum.common.IPContent;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import blusunrize.immersiveengineering.common.blocks.metal.BlockTypes_MetalDecoration0;
+import blusunrize.immersiveengineering.common.IEContent;
+import net.minecraft.tileentity.TileEntity;
+import flaxbeard.immersivepetroleum.ImmersivePetroleum;
+import flaxbeard.immersivepetroleum.common.blocks.metal.TileEntityPumpjack;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.block.state.IBlockState;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+import blusunrize.immersiveengineering.ImmersiveEngineering;
+import blusunrize.immersiveengineering.api.crafting.IngredientStack;
+import net.minecraft.item.ItemStack;
+import blusunrize.immersiveengineering.api.MultiblockHandler;
+
+public class MultiblockPumpjack implements MultiblockHandler.IMultiblock
+{
+    public static MultiblockPumpjack instance;
+    static ItemStack[][][] structure;
+    Object te;
+    static final IngredientStack[] materials;
+    
+    public ItemStack[][][] getStructureManual() {
+        return MultiblockPumpjack.structure;
+    }
+    
+    @SideOnly(Side.CLIENT)
+    public boolean overwriteBlockRender(final ItemStack stack, final int iterator) {
+        if (iterator == 10) {
+            ImmersiveEngineering.proxy.drawSpecificFluidPipe("000111");
+            return true;
+        }
+        if (iterator == 11) {
+            ImmersiveEngineering.proxy.drawSpecificFluidPipe("000021");
+            return true;
+        }
+        if (iterator == 9) {
+            ImmersiveEngineering.proxy.drawSpecificFluidPipe("000012");
+            return true;
+        }
+        if (iterator == 13) {
+            ImmersiveEngineering.proxy.drawSpecificFluidPipe("001200");
+            return true;
+        }
+        return false;
+    }
+    
+    public IBlockState getBlockstateFromStack(final int index, final ItemStack stack) {
+        if (!stack.func_190926_b() && stack.func_77973_b() instanceof ItemBlock) {
+            return ((ItemBlock)stack.func_77973_b()).func_179223_d().func_176203_a(stack.func_77952_i());
+        }
+        return null;
+    }
+    
+    public float getManualScale() {
+        return 12.0f;
+    }
+    
+    @SideOnly(Side.CLIENT)
+    public boolean canRenderFormedStructure() {
+        return true;
+    }
+    
+    @SideOnly(Side.CLIENT)
+    public void renderFormedStructure() {
+        if (this.te == null) {
+            this.te = new TileEntityPumpjack.TileEntityPumpjackParent();
+        }
+        ImmersivePetroleum.proxy.renderTile((TileEntity)this.te);
+    }
+    
+    public String getUniqueName() {
+        return "IP:Pumpjack";
+    }
+    
+    public boolean isBlockTrigger(final IBlockState state) {
+        return state.func_177230_c() == IEContent.blockMetalDecoration0 && state.func_177230_c().func_176201_c(state) == BlockTypes_MetalDecoration0.HEAVY_ENGINEERING.getMeta();
+    }
+    
+    public boolean createStructure(final World world, final BlockPos pos, EnumFacing side, final EntityPlayer player) {
+        side = side.func_176734_d();
+        if (side == EnumFacing.UP || side == EnumFacing.DOWN) {
+            side = EnumFacing.func_176733_a((double)player.field_70177_z);
+        }
+        boolean mirror = false;
+        boolean b = this.structureCheck(world, pos.func_177972_a(side.func_176734_d()), side, mirror);
+        if (!b) {
+            mirror = true;
+            b = this.structureCheck(world, pos.func_177972_a(side.func_176734_d()), side, mirror);
+        }
+        if (!b) {
+            return false;
+        }
+        if (b) {
+            for (int h = -1; h <= 2; ++h) {
+                for (int l = -1; l <= 4; ++l) {
+                    for (int w = -1; w <= 1; ++w) {
+                        final int ww = mirror ? (-w) : w;
+                        final BlockPos pos2 = pos.func_177967_a(side, l).func_177967_a(side.func_176746_e(), ww).func_177982_a(0, h, 0);
+                        if ((h != -1 || l != 4 || w == 0) && (h <= -1 || w == 0 || l == 2 || (l == -1 && (w == -1 || w == 1) && h <= 0)) && (h <= -1 || h >= 2 || w != 0 || l == 0 || (l == 4 && h == 1))) {
+                            if (h != 2 || w != 0 || l != -1) {
+                                if (l == 0 && w == 0 && h == 0) {
+                                    world.func_175656_a(pos2, IPContent.blockMetalMultiblock.func_176203_a(BlockTypes_IPMetalMultiblock.PUMPJACK_PARENT.getMeta()));
+                                }
+                                else {
+                                    world.func_175656_a(pos2, IPContent.blockMetalMultiblock.func_176203_a(BlockTypes_IPMetalMultiblock.PUMPJACK.getMeta()));
+                                }
+                                final TileEntity curr = world.func_175625_s(pos2);
+                                if (curr instanceof TileEntityPumpjack) {
+                                    final TileEntityPumpjack tile = (TileEntityPumpjack)curr;
+                                    tile.facing = side;
+                                    tile.formed = true;
+                                    tile.field_174879_c = (h + 1) * 18 + (l + 1) * 3 + (w + 1);
+                                    tile.offset = new int[] { (side == EnumFacing.WEST) ? (-l) : ((side == EnumFacing.EAST) ? l : ((side == EnumFacing.NORTH) ? ww : (-ww))), h, (side == EnumFacing.NORTH) ? (-l) : ((side == EnumFacing.SOUTH) ? l : ((side == EnumFacing.EAST) ? ww : (-ww))) };
+                                    tile.mirrored = mirror;
+                                    tile.func_70296_d();
+                                    world.func_175641_c(pos2, (Block)IPContent.blockMetalMultiblock, 255, 0);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+    
+    boolean structureCheck(final World world, final BlockPos startPos, final EnumFacing dir, final boolean mirror) {
+        for (int h = -1; h <= 2; ++h) {
+            for (int l = 0; l <= 5; ++l) {
+                for (int w = -1; w <= 1; ++w) {
+                    final int ww = mirror ? (-w) : w;
+                    final BlockPos pos = startPos.func_177967_a(dir, l).func_177967_a(dir.func_176746_e(), ww).func_177982_a(0, h, 0);
+                    if (l == 0 && w == 1 && h < 1) {
+                        if (!Utils.isBlockAt(world, pos, (Block)IEContent.blockMetalDecoration0, BlockTypes_MetalDecoration0.LIGHT_ENGINEERING.getMeta())) {
+                            return false;
+                        }
+                    }
+                    else if (l == 1 && w == 0 && h < 2 && h > 0) {
+                        if (!Utils.isBlockAt(world, pos, (Block)IEContent.blockMetalDecoration0, BlockTypes_MetalDecoration0.HEAVY_ENGINEERING.getMeta())) {
+                            return false;
+                        }
+                    }
+                    else if (l == 0 && w == -1 && h == 0) {
+                        if (!Utils.isBlockAt(world, pos, (Block)IEContent.blockMetalDecoration0, BlockTypes_MetalDecoration0.RS_ENGINEERING.getMeta())) {
+                            return false;
+                        }
+                    }
+                    else if (h == -1 && ((l == 4 && w == 0) || l == 3)) {
+                        if (!Utils.isBlockAt(world, pos, (Block)IEContent.blockMetalDevice1, BlockTypes_MetalDevice1.FLUID_PIPE.getMeta())) {
+                            return false;
+                        }
+                    }
+                    else if (h == -1 && (l < 5 || w == 0)) {
+                        if (!Utils.isOreBlockAt(world, pos, "scaffoldingSteel")) {
+                            return false;
+                        }
+                    }
+                    else if (l == 3 && w != 0) {
+                        if (!Utils.isOreBlockAt(world, pos, "fenceTreatedWood")) {
+                            return false;
+                        }
+                    }
+                    else if (w == 0 && h == 2 && l > 0 && l < 5) {
+                        if (!Utils.isOreBlockAt(world, pos, "blockSheetmetalSteel")) {
+                            return false;
+                        }
+                    }
+                    else if (w == 0 && h >= 1 && l == 5 && !Utils.isOreBlockAt(world, pos, "blockSteel")) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+    
+    public IngredientStack[] getTotalMaterials() {
+        return MultiblockPumpjack.materials;
+    }
+    
+    static {
+        MultiblockPumpjack.instance = new MultiblockPumpjack();
+        MultiblockPumpjack.structure = new ItemStack[4][6][3];
+        for (int h = 0; h < 4; ++h) {
+            for (int l = 0; l < 6; ++l) {
+                for (int w = 0; w < 3; ++w) {
+                    if (h < 2 && w == 2 && l == 0) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockMetalDecoration0, 1, BlockTypes_MetalDecoration0.LIGHT_ENGINEERING.getMeta());
+                    }
+                    else if (h < 3 && h > 0 && w == 1 && l == 1) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockMetalDecoration0, 1, BlockTypes_MetalDecoration0.HEAVY_ENGINEERING.getMeta());
+                    }
+                    else if (h == 1 && w == 0 && l == 0) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockMetalDecoration0, 1, BlockTypes_MetalDecoration0.RS_ENGINEERING.getMeta());
+                    }
+                    else if (h == 0 && ((w == 1 && l > 2 && l < 5) || l == 3)) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockMetalDevice1, 1, BlockTypes_MetalDevice1.FLUID_PIPE.getMeta());
+                    }
+                    else if (l < 5 && l > 0 && w == 1 && h == 3) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockSheetmetal, 1, BlockTypes_MetalsAll.STEEL.getMeta());
+                    }
+                    else if (h == 0 && (l < 5 || w == 1)) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockMetalDecoration1, 1, BlockTypes_MetalDecoration1.STEEL_SCAFFOLDING_0.getMeta());
+                    }
+                    else if (w != 1 && l == 3) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockWoodenDecoration, 1, BlockTypes_WoodenDecoration.FENCE.getMeta());
+                    }
+                    else if (h >= 2 && l == 5 && w == 1) {
+                        MultiblockPumpjack.structure[h][l][w] = new ItemStack((Block)IEContent.blockStorage, 1, BlockTypes_MetalsIE.STEEL.getMeta());
+                    }
+                    if (MultiblockPumpjack.structure[h][l][w] == null) {
+                        MultiblockPumpjack.structure[h][l][w] = ItemStack.field_190927_a;
+                    }
+                }
+            }
+        }
+        materials = new IngredientStack[] { new IngredientStack("scaffoldingSteel", 11), new IngredientStack("fenceTreatedWood", 6), new IngredientStack(new ItemStack((Block)IEContent.blockMetalDevice1, 4, BlockTypes_MetalDevice1.FLUID_PIPE.getMeta())), new IngredientStack(new ItemStack((Block)IEContent.blockMetalDecoration0, 1, BlockTypes_MetalDecoration0.RS_ENGINEERING.getMeta())), new IngredientStack(new ItemStack((Block)IEContent.blockMetalDecoration0, 2, BlockTypes_MetalDecoration0.LIGHT_ENGINEERING.getMeta())), new IngredientStack(new ItemStack((Block)IEContent.blockMetalDecoration0, 2, BlockTypes_MetalDecoration0.HEAVY_ENGINEERING.getMeta())), new IngredientStack("blockSteel", 2), new IngredientStack("blockSheetmetalSteel", 4) };
+    }
+}

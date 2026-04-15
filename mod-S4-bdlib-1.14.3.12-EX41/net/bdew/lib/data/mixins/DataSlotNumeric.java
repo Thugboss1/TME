@@ -1,0 +1,28 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package net.bdew.lib.data.mixins;
+
+import scala.math.Numeric;
+import scala.reflect.ScalaSignature;
+
+@ScalaSignature(bytes = "\u0006\u0001Q3q!\u0001\u0002\u0011\u0002\u0007\u0005QBA\bECR\f7\u000b\\8u\u001dVlWM]5d\u0015\t\u0019A!\u0001\u0004nSbLgn\u001d\u0006\u0003\u000b\u0019\tA\u0001Z1uC*\u0011q\u0001C\u0001\u0004Y&\u0014'BA\u0005\u000b\u0003\u0011\u0011G-Z<\u000b\u0003-\t1A\\3u\u0007\u0001)\"AD\u000e\u0014\u0007\u0001yQ\u0003\u0005\u0002\u0011'5\t\u0011CC\u0001\u0013\u0003\u0015\u00198-\u00197b\u0013\t!\u0012C\u0001\u0004B]f\u0014VM\u001a\t\u0004-]IR\"\u0001\u0002\n\u0005a\u0011!a\u0004#bi\u0006\u001cFn\u001c;Pe\u0012,'/\u001a3\u0011\u0005iYB\u0002\u0001\u0003\u00069\u0001\u0011\r!\b\u0002\u0002)F\u0011a$\t\t\u0003!}I!\u0001I\t\u0003\u000f9{G\u000f[5oOB\u0011\u0001CI\u0005\u0003GE\u00111!\u00118z\u0011\u0015)\u0003\u0001\"\u0001'\u0003\u0019!\u0013N\\5uIQ\tq\u0005\u0005\u0002\u0011Q%\u0011\u0011&\u0005\u0002\u0005+:LG\u000fC\u0003,\u0001\u0019\u0005A&A\u0004ok6,'/[2\u0016\u00035\u00022A\f\u001c\u001a\u001d\tyCG\u0004\u00021g5\t\u0011G\u0003\u00023\u0019\u00051AH]8pizJ\u0011AE\u0005\u0003kE\tq\u0001]1dW\u0006<W-\u0003\u00028q\t9a*^7fe&\u001c'BA\u001b\u0012\u0011\u0015Q\u0004\u0001\"\u0011-\u0003!y'\u000fZ3sS:<\u0007\"\u0002\u001f\u0001\t\u0003i\u0014\u0001\u0003\u0013qYV\u001cH%Z9\u0015\u0005\u001dr\u0004\"B <\u0001\u0004I\u0012\u0001\u0002;iCRDQ!\u0011\u0001\u0005\u0002\t\u000b\u0011\u0002J7j]V\u001cH%Z9\u0015\u0005\u001d\u001a\u0005\"B A\u0001\u0004I\u0002\"B#\u0001\t\u00031\u0015!\u0003\u0013uS6,7\u000fJ3r)\t9s\tC\u0003@\t\u0002\u0007\u0011\u0004C\u0003=\u0001\u0011\u0005\u0011\n\u0006\u0002(\u0015\")q\b\u0013a\u0001\u0017B\u0011\u0001\u0003T\u0005\u0003\u001bF\u00111!\u00138u\u0011\u0015\t\u0005\u0001\"\u0001P)\t9\u0003\u000bC\u0003@\u001d\u0002\u00071\nC\u0003F\u0001\u0011\u0005!\u000b\u0006\u0002('\")q(\u0015a\u0001\u0017\u0002")
+public interface DataSlotNumeric<T> extends DataSlotOrdered<T>
+{
+    Numeric<T> numeric();
+    
+    Numeric<T> ordering();
+    
+    void $plus$eq(final T p0);
+    
+    void $minus$eq(final T p0);
+    
+    void $times$eq(final T p0);
+    
+    void $plus$eq(final int p0);
+    
+    void $minus$eq(final int p0);
+    
+    void $times$eq(final int p0);
+}

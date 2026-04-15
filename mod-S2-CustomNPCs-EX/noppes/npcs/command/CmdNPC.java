@@ -1,0 +1,197 @@
+// 
+// Decompiled by Procyon v0.6.0
+// 
+
+package noppes.npcs.command;
+
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.world.World;
+import net.minecraft.entity.Entity;
+import noppes.npcs.entity.EntityCustomNpc;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.command.PlayerNotFoundException;
+import noppes.npcs.roles.RoleCompanion;
+import noppes.npcs.roles.RoleFollower;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.command.NumberInvalidException;
+import net.minecraft.command.CommandBase;
+import java.util.Iterator;
+import java.util.List;
+import net.minecraft.command.CommandException;
+import org.apache.commons.lang3.ArrayUtils;
+import java.util.Arrays;
+import net.minecraft.command.ICommandSender;
+import net.minecraft.server.MinecraftServer;
+import noppes.npcs.entity.EntityNPCInterface;
+import noppes.npcs.api.CommandNoppesBase;
+
+public class CmdNPC extends CommandNoppesBase
+{
+    public EntityNPCInterface selectedNpc;
+    
+    public String func_71517_b() {
+        return "npc";
+    }
+    
+    @Override
+    public String getDescription() {
+        return "NPC operation";
+    }
+    
+    @Override
+    public String getUsage() {
+        return "<name> <command>";
+    }
+    
+    @Override
+    public boolean runSubCommands() {
+        return false;
+    }
+    
+    @Override
+    public void func_184881_a(final MinecraftServer server, final ICommandSender sender, String[] args) throws CommandException {
+        final String npcname = args[0].replace("%", " ");
+        final String command = args[1];
+        args = Arrays.copyOfRange(args, 2, args.length);
+        if (command.equalsIgnoreCase("create")) {
+            args = (String[])ArrayUtils.add((Object[])args, 0, (Object)npcname);
+            this.executeSub(server, sender, command, args);
+            return;
+        }
+        final List<EntityNPCInterface> list = this.getEntities((Class<? extends EntityNPCInterface>)EntityNPCInterface.class, sender.func_130014_f_(), sender.func_180425_c(), 80);
+        for (final EntityNPCInterface npc : list) {
+            final String name = npc.display.getName().replace(" ", "_");
+            if (name.equalsIgnoreCase(npcname) && (this.selectedNpc == null || this.selectedNpc.func_174818_b(sender.func_180425_c()) > npc.func_174818_b(sender.func_180425_c()))) {
+                this.selectedNpc = npc;
+            }
+        }
+        if (this.selectedNpc == null) {
+            throw new CommandException("Npc '%s' was not found", new Object[] { npcname });
+        }
+        this.executeSub(server, sender, command, args);
+        this.selectedNpc = null;
+    }
+    
+    @SubCommand(desc = "Set Home (respawn place)", usage = "[x] [y] [z]", permission = 2)
+    public void home(final MinecraftServer server, final ICommandSender sender, final String[] args) {
+        BlockPos pos = sender.func_180425_c();
+        if (args.length == 3) {
+            try {
+                pos = CommandBase.func_175757_a(sender, args, 0, false);
+            }
+            catch (final NumberInvalidException ex) {}
+        }
+        this.selectedNpc.ais.setStartPos(pos);
+    }
+    
+    @SubCommand(desc = "Set NPC visibility", usage = "[true/false/semi]", permission = 2)
+    public void visible(final MinecraftServer server, final ICommandSender sender, final String[] args) {
+        if (args.length < 1) {
+            return;
+        }
+        final boolean bo = args[0].equalsIgnoreCase("true");
+        final boolean semi = args[0].equalsIgnoreCase("semi");
+        final int current = this.selectedNpc.display.getVisible();
+        if (semi) {
+            this.selectedNpc.display.setVisible(2);
+        }
+        else if (bo) {
+            this.selectedNpc.display.setVisible(0);
+        }
+        else {
+            this.selectedNpc.display.setVisible(1);
+        }
+    }
+    
+    @SubCommand(desc = "Delete an NPC")
+    public void delete(final MinecraftServer server, final ICommandSender sender, final String[] args) {
+        this.selectedNpc.delete();
+    }
+    
+    @SubCommand(desc = "Sets the owner of an follower/companion", usage = "[player]", permission = 2)
+    public void owner(final MinecraftServer server, final ICommandSender sender, final String[] args) {
+        if (args.length < 1) {
+            EntityPlayer player = null;
+            if (this.selectedNpc.roleInterface instanceof RoleFollower) {
+                player = ((RoleFollower)this.selectedNpc.roleInterface).owner;
+            }
+            if (this.selectedNpc.roleInterface instanceof RoleCompanion) {
+                player = ((RoleCompanion)this.selectedNpc.roleInterface).owner;
+            }
+            if (player == null) {
+                this.sendMessage(sender, "No owner", new Object[0]);
+            }
+            else {
+                this.sendMessage(sender, "Owner is: " + player.func_70005_c_(), new Object[0]);
+            }
+        }
+        else {
+            EntityPlayerMP player2 = null;
+            try {
+                player2 = CommandBase.func_184888_a(server, sender, args[0]);
+            }
+            catch (final PlayerNotFoundException ex) {}
+            catch (final CommandException ex2) {}
+            if (this.selectedNpc.roleInterface instanceof RoleFollower) {
+                ((RoleFollower)this.selectedNpc.roleInterface).setOwner((EntityPlayer)player2);
+            }
+            if (this.selectedNpc.roleInterface instanceof RoleCompanion) {
+                ((RoleCompanion)this.selectedNpc.roleInterface).setOwner((EntityPlayer)player2);
+            }
+        }
+    }
+    
+    @SubCommand(desc = "Set NPC name", usage = "[name]", permission = 2)
+    public void name(final MinecraftServer server, final ICommandSender sender, final String[] args) {
+        if (args.length < 1) {
+            return;
+        }
+        String name = args[0];
+        for (int i = 1; i < args.length; ++i) {
+            name = name + " " + args[i];
+        }
+        if (!this.selectedNpc.display.getName().equals(name)) {
+            this.selectedNpc.display.setName(name);
+            this.selectedNpc.updateClient = true;
+        }
+    }
+    
+    @SubCommand(desc = "Resets the npc", usage = "[name]", permission = 2)
+    public void reset(final MinecraftServer server, final ICommandSender sender, final String[] args) {
+        this.selectedNpc.reset();
+    }
+    
+    @SubCommand(desc = "Creates an NPC", usage = "[name]")
+    public void create(final MinecraftServer server, final ICommandSender sender, final String[] args) {
+        final World pw = sender.func_130014_f_();
+        final EntityCustomNpc npc = new EntityCustomNpc(pw);
+        if (args.length > 0) {
+            npc.display.setName(args[0]);
+        }
+        final BlockPos pos = sender.func_180425_c();
+        npc.func_70080_a((double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p(), 0.0f, 0.0f);
+        npc.ais.setStartPos(pos);
+        pw.func_72838_d((Entity)npc);
+        npc.func_70606_j(npc.func_110138_aP());
+    }
+    
+    public List func_184883_a(final MinecraftServer server, final ICommandSender par1, final String[] args, final BlockPos pos) {
+        if (args.length == 2) {
+            return CommandBase.func_71530_a(args, new String[] { "create", "home", "visible", "delete", "owner", "name" });
+        }
+        if (args.length == 3 && args[1].equalsIgnoreCase("owner")) {
+            return CommandBase.func_71530_a(args, server.func_71213_z());
+        }
+        return null;
+    }
+    
+    @Override
+    public int func_82362_a() {
+        return 4;
+    }
+    
+    public <T extends Entity> List<T> getEntities(final Class<? extends T> cls, final World world, final BlockPos pos, final int range) {
+        return world.func_72872_a((Class)cls, new AxisAlignedBB(pos, pos.func_177982_a(1, 1, 1)).func_72314_b((double)range, (double)range, (double)range));
+    }
+}
